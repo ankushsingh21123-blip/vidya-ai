@@ -26,8 +26,10 @@ what it does, and why.
 
 ## lib/bharatcode.ts — the AI wrapper
 
-- `BHARATCODE_MODEL = "qwen-3.8-27b"` — BharatCode's standard-tier model,
-  free for .ac.in/.edu.in student accounts.
+- `BHARATCODE_MODEL = "glm-5.3-flash"` — BharatCode's standard-tier model,
+  free for .ac.in/.edu.in student accounts. (Was `qwen-3.8-27b` until
+  15 Nov 2026; BharatCode replaced Qwen with GLM 5.3 Flash and the old ID
+  errors after 23 Nov 2026.)
 - `BHARATCODE_URL` — `https://bharatcode.ai/api/model/v1/chat/completions`,
   the OpenAI-compatible chat-completions endpoint.
 - `askBharatCode(prompt)` — reads `BHARATCODE_API_KEY` from the server env

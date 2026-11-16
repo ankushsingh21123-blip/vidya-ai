@@ -13,7 +13,7 @@ VidyaAI helps students preparing for UPSC, SSC, Banking, NEET, JEE and State PSC
 ## Stack
 
 Next.js 14 (App Router) + TypeScript + Tailwind CSS. AI via the BharatCode model API
-(`qwen-3.8-27b`, standard tier, free for .ac.in/.edu.in students). No SDK — the app
+(`glm-5.3-flash`, standard tier, free for .ac.in/.edu.in students; replaced `qwen-3.8-27b` on 15 Nov 2026 — the old ID errors after 23 Nov 2026). No SDK — the app
 calls the BharatCode REST API with `fetch`, so there is one less dependency to break.
 The API key lives only on the server (env var), never in the browser and never in the code.
 

@@ -20,7 +20,8 @@ Verified live 9 Nov 2026 at https://bharatcode.ai/api/model/v1/models
 (no key needed for the catalog):
 - Base URL: `https://bharatcode.ai/api/model/v1`
 - Endpoint: `POST /chat/completions`, OpenAI-compatible, Bearer auth
-- Models live: `qwen-3.8-27b` (standard tier — the default in the adapter)
+- Models live: `glm-5.3-flash` (standard tier — the default in the adapter;
+  replaced `qwen-3.8-27b` on 15 Nov 2026; the old ID errors after 23 Nov 2026)
   and `deepseek-v4.1-flash` (heavy tier — set `BHARATCODE_MODEL` to use it
   only if your account has heavy-tier access)
 

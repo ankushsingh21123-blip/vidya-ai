@@ -17,9 +17,14 @@
 //   live), both OpenAI chat-completions protocol. Default is the standard-tier
 //   model, the safer one on a free student account; set BHARATCODE_MODEL to
 //   deepseek-v4.1-flash only if your account has heavy-tier access.
+// UPDATE 16 Nov 2026 (Shrey, BharatCode, 15 Nov 18:34 UTC): GLM 5.3 Flash
+// replaced Qwen as the coding model on all plans. The old qwen-3.8-27b ID
+// forwards to GLM for one week only — requests using it return an error
+// after midnight IST at the start of Mon 23 Nov 2026. Default changed to
+// glm-5.3-flash; same API key, same endpoint. DeepSeek users need no change.
 //   Signup: https://bharatcode.ai — free for .ac.in / .edu.in students
 const BHARATCODE_MODEL =
-  process.env.BHARATCODE_MODEL ?? "qwen-3.8-27b";
+  process.env.BHARATCODE_MODEL ?? "glm-5.3-flash";
 // Mock mode is explicit and opt-in (BHARATCODE_MOCK=1). Only then is the
 // endpoint read from BHARATCODE_URL, and only the literal placeholder key
 // "mock" is sent - a real BHARATCODE_API_KEY can never be redirected to a
