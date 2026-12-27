@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>VidyaAI · Number sense practice</title>
+  <meta name="description" content="Try five original arithmetic questions with worked answers in a self-contained practice session.">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./quiz.js"></script>
+</head>
+<body>
+  <header><strong>Vidya<span>AI</span></strong><span>Offline sample</span></header>
+  <main>
+    <h1>Number sense</h1>
+    <p>Five practice questions. Pick an answer to see the working.</p>
+    <section id="practice">
+      <div class="row"><b id="position"></b><span id="points"></span></div>
+      <progress id="progress" value="0" max="5" aria-label="Questions answered"></progress>
+      <h2 tabindex="-1" id="question"></h2>
+      <div id="answers"></div>
+      <p id="feedback" role="status"></p>
+      <button id="next" hidden>Next question</button>
+    </section>
+    <noscript>Enable JavaScript to take the practice quiz.</noscript>
+    <section id="results" hidden>
+      <h2 id="score" tabindex="-1"></h2>
+      <button id="again">Practise again</button>
+      <h3>Review your answers</h3>
+      <ol id="review"></ol>
+    </section>
+  </main>
+  <footer>Original practice material for the VidyaAI demo. This sample runs in your browser without model calls. Reload to clear your answers.</footer>
+</body>
+</html>

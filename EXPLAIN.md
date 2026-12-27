@@ -45,10 +45,10 @@ what it does, and why.
 ## lib/storage.ts — browser storage
 
 - `QuizResult` — `{ topic, score, total, date }`.
-- `loadResults()` / `saveResult()` — read/write the quiz history array in
-  localStorage under `vidyaai-quiz-results`; saving also stamps today's date
-  under `vidyaai-last-study-date`.
-- `studyStreak()` — counts consecutive days with a saved quiz, ending today or
+- `loadResults()` reads validated quiz history from the localStorage key
+  `vidyaai-quiz-results`. Invalid records are skipped. `saveResult()` returns
+  null if the write fails, so a blocked browser can still show the score.
+- `studyStreak()` counts distinct local calendar days ending today or
   yesterday; returns 0 if the last study day is older than yesterday.
 - All of this runs only in the browser (`typeof window` guard) — Next.js renders
   pages on the server first, where localStorage does not exist.
@@ -104,13 +104,13 @@ what it does, and why.
 
 ## app/quiz/page.tsx — Quiz (client component)
 
-- `generate()` POSTs `{ topic, difficulty }` to `/api/quiz` and resets state.
-- One question at a time; `answer()` records the pick once and updates the score.
-- Correct answers turn green, a wrong pick turns red and the right answer green;
-  the explanation shows, then "Next question" / "See result".
-- On the last question, `next()` computes the final score (the `score` state
-  has not updated yet for that answer, so it adds it manually), saves the result
-  with `saveResult()`, and shows the result screen with an encouraging message.
+- `generate()` requests questions for the submitted topic. The offline
+  sample instead uses five original questions from `docs/questions.mjs`.
+- `startQuiz()` remembers the topic with the questions. Changing the text
+  field later cannot relabel the current result.
+- `answer()` records a single choice and updates the score once.
+- On the last question, `next()` saves the existing score and reports
+  whether it reached the local dashboard.
 
 ## Data flow, end to end
 

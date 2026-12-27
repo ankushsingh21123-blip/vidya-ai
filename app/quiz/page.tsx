@@ -5,6 +5,7 @@
 // explains each answer, and saves the result to localStorage (lib/storage.ts).
 
 import { useState } from "react";
+import { sample, sampleTopic } from "../../docs/questions.mjs";
 import { saveResult } from "@/lib/storage";
 import type { QuizQuestion } from "@/app/api/quiz/route";
 
@@ -21,15 +22,24 @@ export default function QuizPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const [quizTopic, setQuizTopic] = useState("");
+  const [saved, setSaved] = useState(false);
+
+  function startQuiz(title: string, items: QuizQuestion[]) {
+    setQuizTopic(title);
+    setQuestions(items);
+    setFinished(false);
+    setPicked(null);
+    setIndex(0);
+    setScore(0);
+    setSaved(false);
+    setError("");
+  }
+
   async function generate() {
     if (!topic.trim() || loading) return;
     setLoading(true);
     setError("");
-    setQuestions([]);
-    setFinished(false);
-    setScore(0);
-    setIndex(0);
-    setPicked(null);
     try {
       const res = await fetch("/api/quiz", {
         method: "POST",
@@ -38,7 +48,7 @@ export default function QuizPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Quiz generation failed.");
-      setQuestions(data.questions);
+      startQuiz(topic.trim(), data.questions);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -60,12 +70,13 @@ export default function QuizPage() {
       // The last answer was already counted by answer() in its own click
       // event, so `score` is final here. (Adding it again produced 6/5.)
       setFinished(true);
-      saveResult({
-        topic: topic.trim(),
+      const history = saveResult({
+        topic: quizTopic,
         score,
         total: questions.length,
         date: new Date().toISOString(),
       });
+      setSaved(history !== null);
     }
   }
 
@@ -80,6 +91,7 @@ export default function QuizPage() {
 
       <div className="mt-6 flex flex-wrap gap-2">
         <input
+          aria-label="Topic"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && generate()}
@@ -87,6 +99,7 @@ export default function QuizPage() {
           className="min-w-64 flex-1 rounded-lg border px-3 py-2"
         />
         <select
+          aria-label="Difficulty"
           value={difficulty}
           onChange={(e) => setDifficulty(e.target.value as typeof difficulty)}
           className="rounded-lg border px-2 py-2"
@@ -103,12 +116,20 @@ export default function QuizPage() {
           {loading ? "Generating…" : "Generate quiz"}
         </button>
       </div>
-      {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+      <button
+        type="button"
+        disabled={loading}
+        className="mt-3 rounded-lg border border-ink px-4 py-2 text-sm font-medium"
+        onClick={() => startQuiz(sampleTopic, sample)}
+      >
+        Try the offline sample · {sampleTopic}
+      </button>
+      {error && <p role="alert" className="mt-3 text-sm text-red-600">{error}</p>}
 
       {current && !finished && (
         <div className="mt-6 rounded-xl border bg-white p-6">
           <p className="text-sm text-slate-500">
-            Question {index + 1} of {questions.length} · Score so far: {score}
+            {quizTopic} · <span>Question {index + 1} of {questions.length}</span> · Score so far: {score}
           </p>
           <h2 className="mt-2 text-lg font-semibold">{current.question}</h2>
           <div className="mt-4 space-y-2">
@@ -163,8 +184,10 @@ export default function QuizPage() {
                 ? "Good going — review the explanations and try again."
                 : "Keep practising — try the AI Tutor for this topic first."}
           </p>
-          <p className="mt-2 text-sm text-slate-500">
-            Saved to your dashboard. Try another topic above.
+          <p role="status" className="mt-2 text-sm text-slate-500">
+            {saved
+              ? "Saved to your dashboard. Try another topic above."
+              : "Your score is visible here. Browser storage could not save it."}
           </p>
         </div>
       )}

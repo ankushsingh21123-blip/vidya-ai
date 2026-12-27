@@ -14,8 +14,9 @@ export default function Dashboard() {
   const [streak, setStreak] = useState(0);
 
   useEffect(() => {
-    setResults(loadResults());
-    setStreak(studyStreak());
+    const history = loadResults();
+    setResults(history);
+    setStreak(studyStreak(new Date(), history));
   }, []);
 
   const totalQuizzes = results.length;
